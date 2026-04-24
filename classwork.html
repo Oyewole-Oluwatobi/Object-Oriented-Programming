@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+
+
+
+
+    <script>
+    class Product {
+        constructor(name, price, stock) {
+            this.name = name
+            this.price = price
+            this.stock = stock
+        }
+
+        sell(quantity) {
+            if (this.stock -quantity < 0) {
+                console.log('Not enough stock');
+            } else {
+                this.stock -= quantity
+            }
+        } 
+
+        restock(quantity) {
+            this.stock += quantity
+        }
+    }
+
+    const product1 = new Product("Biscuit", 1000, 5)
+    const product2 = new Product("Sweet", 900, 3)
+    const product3 = new Product("Sugar", 600, 5)
+
+    product1.restock(3)
+    console.log(product1.stock);
+
+    product2.sell(9)
+    console.log(product2.stock);
+    
+    
+</script>
+</body>
+</html>
